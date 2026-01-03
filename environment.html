@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>环境守护者：地球的呼唤</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-green: #2e7d32;
+            --secondary-green: #4caf50;
+            --light-green: #e8f5e9;
+            --blue: #1976d2;
+            --light-blue: #e3f2fd;
+            --dark-blue: #0d47a1;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --text-dark: #1a1a1a;
+            --text-light: #f8f9fa;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(46, 125, 50, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(25, 118, 210, 0.05) 0%, transparent 20%);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 头部样式 */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--secondary-green), transparent);
+            border-radius: 2px;
+        }
+
+        h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            color: var(--primary-green);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right, var(--primary-green), var(--blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: var(--secondary-green);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        .earth-icon {
+            font-size: 4rem;
+            margin: 20px auto;
+            color: var(--blue);
+            animation: pulse 2s infinite;
+        }
+
+        /* 统计卡片 */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--blue));
+        }
+
+        .stat-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-green);
+        }
+
+        .stat-card:nth-child(2) .stat-icon {
+            color: var(--blue);
+        }
+
+        .stat-card:nth-child(3) .stat-icon {
+            color: var(--warning);
+        }
+
+        .stat-card:nth-child(4) .stat-icon {
+            color: var(--danger);
+        }
+
+        .stat-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 10px 0;
+            color: var(--primary-green);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .stat-impact {
+            background: var(--light-green);
+            padding: 8px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--primary-green);
+            font-weight: 500;
+        }
+
+        /* 问题展示区 */
+        .problem-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--danger), var(--warning));
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--dark-blue);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .issue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .issue-card {
+            background: var(--light-blue);
+            border-radius: 16px;
+            padding: 25px;
+            transition: var(--transition);
+            border-left: 4px solid var(--blue);
+        }
+
+        .issue-card:hover {
+            transform: translateX(10px);
+            background: #bbdefb;
+        }
+
+        .issue-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--dark-blue);
+            display: flex;
+            align-items: center;
+        }
+
+        .issue-card h3 i {
+            margin-right: 12px;
+            font-size: 1.8rem;
+        }
+
+        .issue-card p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .solution {
+            background: rgba(76, 175, 80, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary-green);
+            margin-top: 15px;
+        }
+
+        .solution h4 {
+            color: var(--primary-green);
+            margin-bottom: 8px;
+        }
+
+        /* 行动呼吁 */
+        .call-to-action {
+            text-align: center;
+            padding: 50px 20px;
+            background: linear-gradient(120deg, var(--primary-green), var(--dark-blue));
+            color: white;
+            border-radius: 20px;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .call-to-action::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .cta-text {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .action-btn {
+            background: white;
+            color: var(--primary-green);
+            border: none;
+            font-size: 1.3rem;
+            padding: 15px 45px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .action-btn:active {
+            transform: translateY(1px);
+        }
+
+        .action-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .action-btn:hover::after {
+            left: 100%;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 20px;
+            color: #555;
+            font-size: 1.1rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .footer-highlight {
+            color: var(--primary-green);
+            font-weight: 600;
+        }
+
+        /* 动画 */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .earth-icon {
+                font-size: 3rem;
+            }
+            
+            .stat-value {
+                font-size: 2.2rem;
+            }
+            
+            .problem-section {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+            
+            .cta-text {
+                font-size: 1.1rem;
+            }
+            
+            .action-btn {
+                width: 100%;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .issue-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .call-to-action {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="earth-icon floating">
+                <i class="fas fa-globe-americas"></i>
+            </div>
+            <h1>环境守护者：地球的呼唤</h1>
+            <p class="subtitle">我们的星球正面临前所未有的生态挑战。了解现状，采取行动，共同守护这颗独一无二的蓝色星球。</p>
+        </header>
+
+        <section class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-tree"></i>
+                </div>
+                <div class="stat-value" id="forest-count">3.0</div>
+                <div class="stat-label">万亿棵树</div>
+                <div class="stat-impact">过去一个世纪损失了46%</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-water"></i>
+                </div>
+                <div class="stat-value" id="ocean-count">8</div>
+                <div class="stat-label">百万吨塑料</div>
+                <div class="stat-impact">每年流入海洋的塑料垃圾</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-temperature-high"></i>
+                </div>
+                <div class="stat-value" id="temp-count">1.2</div>
+                <div class="stat-label">℃温度上升</div>
+                <div class="stat-impact">自工业革命以来全球平均升温</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fas fa-biohazard"></i>
+                </div>
+                <div class="stat-value" id="species-count">1</div>
+                <div class="stat-label">百万物种</div>
+                <div class="stat-impact">面临灭绝威胁</div>
+            </div>
+        </section>
+
+        <section class="problem-section">
+            <h2 class="section-title">当前面临的生态危机</h2>
+            <div class="issue-grid">
+                <div class="issue-card">
+                    <h3><i class="fas fa-smog"></i> 气候变化</h3>
+                    <p>温室气体浓度达到过去80万年最高水平，极端天气事件频率和强度显著增加。</p>
+                    <p>北极海冰范围每十年减少近13%，海平面持续上升威胁沿海城市。</p>
+                    <div class="solution">
+                        <h4>解决方案</h4>
+                        <p>向可再生能源转型，提高能源效率，发展绿色交通系统。</p>
+                    </div>
+                </div>
+                
+                <div class="issue-card">
+                    <h3><i class="fas fa-fish"></i> 生物多样性丧失</h3>
+                    <p>人类活动导致物种灭绝速度比自然背景速率高百倍，生态系统服务功能持续退化。</p>
+                    <p>全球超过75%的陆地环境因人类活动而严重改变。</p>
+                    <div class="solution">
+                        <h4>解决方案</h4>
+                        <p>建立生态保护区网络，恢复退化生态系统，可持续利用自然资源。</p>
+                    </div>
+                </div>
+                
+                <div class="issue-card">
+                    <h3><i class="fas fa-trash-alt"></i> 污染危机</h3>
+                    <p>每年约900万人因环境污染相关疾病过早死亡，微塑料已进入人类食物链。</p>
+                    <p>全球仅9%的塑料被回收，大部分最终进入自然环境。</p>
+                    <div class="solution">
+                        <h4>解决方案</h4>
+                        <p>循环经济模式，减少一次性塑料，改进废物管理系统，发展绿色化学。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="call-to-action">
+            <h2 class="cta-title">加入守护地球的行动</h2>
+            <p class="cta-text">每个人都可以成为解决方案的一部分。从今天开始，用行动证明我们对地球的承诺。</p>
+            <button class="action-btn" id="pledge-btn">
+                <i class="fas fa-hand-holding-heart"></i> 作出我的环保承诺
+            </button>
+        </section>
+
+        <footer>
+            <p>数据来源：联合国环境规划署、世界自然基金会、政府间气候变化专门委员会 <span class="footer-highlight">2026年最新报告</span></p>
+            <p>守护地球不是选择，而是责任。每一个行动都在塑造我们的共同未来。</p>
+        </footer>
+    </div>
+
+    <script>
+        // 统计数字动画
+        function animateValue(elementId, start, end, duration) {
+            const element = document.getElementById(elementId);
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = start + progress * (end - start);
+                
+                if (elementId === 'forest-count') {
+                    element.textContent = value.toFixed(1);
+                } else if (elementId === 'temp-count') {
+                    element.textContent = value.toFixed(1);
+                } else {
+                    element.textContent = Math.floor(value);
+                }
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // 初始化统计动画
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                animateValue('forest-count', 5.6, 3.0, 2000);
+                animateValue('ocean-count', 0, 8, 2500);
+                animateValue('temp-count', 0, 1.2, 3000);
+                animateValue('species-count', 0, 1, 3500);
+            }, 500);
+            
+            // 添加按钮交互
+            const pledgeBtn = document.getElementById('pledge-btn');
+            pledgeBtn.addEventListener('click', () => {
+                const commitments = [
+                    "我承诺：减少一次性塑料使用，随身携带环保袋和水杯",
+                    "我承诺：每周至少一天素食，减少碳足迹",
+                    "我承诺：选择公共交通、骑行或步行，减少私家车使用",
+                    "我承诺：节约用水用电，践行低碳生活方式",
+                    "我承诺：支持可持续产品，拒绝过度包装",
+                    "我承诺：参与社区环保活动，传播环保理念"
+                ];
+                
+                const randomCommitment = commitments[Math.floor(Math.random() * commitments.length)];
+                
+                // 创建模态框
+                const modal = document.createElement('div');
+                modal.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.7);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    z-index: 1000;
+                    animation: fadeIn 0.3s;
+                `;
+                
+                modal.innerHTML = `
+                    <div style="
+                        background: white;
+                        border-radius: 20px;
+                        padding: 40px;
+                        max-width: 500px;
+                        width: 90%;
+                        text-align: center;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                        transform: translateY(0);
+                        animation: slideUp 0.4s;
+                    ">
+                        <div style="
+                            font-size: 4rem;
+                            color: #4caf50;
+                            margin-bottom: 20px;
+                        ">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3 style="
+                            font-size: 1.8rem;
+                            color: #2e7d32;
+                            margin-bottom: 15px;
+                        ">您的环保承诺</h3>
+                        <p style="
+                            font-size: 1.3rem;
+                            line-height: 1.6;
+                            margin-bottom: 25px;
+                            color: #444;
+                        ">${randomCommitment}</p>
+                        <button id="close-modal" style="
+                            background: #4caf50;
+                            color: white;
+                            border: none;
+                            padding: 12px 35px;
+                            font-size: 1.1rem;
+                            border-radius: 50px;
+                            cursor: pointer;
+                            font-weight: 600;
+                            transition: all 0.3s;
+                        ">我接受这个承诺</button>
+                    </div>
+                `;
+                
+                document.body.appendChild(modal);
+                
+                // 关闭模态框
+                document.getElementById('close-modal').addEventListener('click', () => {
+                    modal.style.animation = 'fadeOut 0.3s';
+                    setTimeout(() => {
+                        document.body.removeChild(modal);
+                    }, 300);
+                });
+                
+                // 点击背景关闭
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        document.getElementById('close-modal').click();
+                    }
+                });
+            });
+            
+            // 添加CSS关键帧动画
+            const styleSheet = document.createElement('style');
+            styleSheet.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                
+                @keyframes fadeOut {
+                    from { opacity: 1; }
+                    to { opacity: 0; }
+                }
+                
+                @keyframes slideUp {
+                    from { 
+                        opacity: 0;
+                        transform: translateY(50px);
+                    }
+                    to { 
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+        });
+    </script>
+</body>
+</html>
